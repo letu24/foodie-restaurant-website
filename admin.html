@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Foodie Restaurant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="admin-sidebar">
+
+        <h2>
+            <i class="fas fa-utensils"></i>
+            Foodie Admin
+        </h2>
+
+        <nav class="admin-navigation">
+
+            <a href="#dashboard" class="active">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="#orders">
+                <i class="fas fa-shopping-cart"></i>
+                Orders Management
+            </a>
+
+            <a href="#menuManagement">
+                <i class="fas fa-utensils"></i>
+                Food Menu
+            </a>
+
+            <a href="#feedbackManagement">
+                <i class="fas fa-star"></i>
+                Customer Feedback
+            </a>
+
+            <a href="#contactManagement">
+                <i class="fas fa-envelope"></i>
+                Customer Messages
+            </a>
+
+            <a href="#salesReport">
+                <i class="fas fa-chart-bar"></i>
+                Sales Report
+            </a>
+
+            <a href="index.html">
+                <i class="fas fa-home"></i>
+                Back to Website
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="admin-main" id="dashboard">
+
+        <!-- TOP BAR -->
+
+        <div class="admin-topbar">
+
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to Foodie Restaurant Management System</p>
+            </div>
+
+            <div class="admin-user">
+                <i class="fas fa-user-shield"></i>
+                Administrator
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             1. DASHBOARD STATISTICS
+        ================================== -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <i class="fas fa-shopping-bag"></i>
+
+                <div>
+                    <p>Total Orders</p>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <i class="fas fa-clock"></i>
+
+                <div>
+                    <p>Pending Orders</p>
+                    <h2 id="pendingOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <i class="fas fa-fire"></i>
+
+                <div>
+                    <p>Preparing Orders</p>
+                    <h2 id="preparingOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <i class="fas fa-check-circle"></i>
+
+                <div>
+                    <p>Delivered Orders</p>
+                    <h2 id="deliveredOrders">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TOTAL SALES -->
+
+        <section class="admin-sales-card">
+
+            <div>
+                <h3>Total Sales</h3>
+                <p>Total value of saved customer orders</p>
+            </div>
+
+            <h2 id="totalSales">0 ETB</h2>
+
+        </section>
+
+
+        <!-- =================================
+             2. ORDER MANAGEMENT
+        ================================== -->
+
+        <section class="admin-orders-section" id="orders">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Customer Orders</h2>
+                    <p>View and manage all customer orders</p>
+                </div>
+
+                <button id="refreshOrders"
+                    class="refresh-orders"
+                    type="button">
+
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Orders
+
+                </button>
+
+            </div>
+
+
+            <!-- ORDER SEARCH BOX -->
+
+            <div class="admin-search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="text"
+                    id="orderSearch"
+                    placeholder="Search by customer name or order ID...">
+
+            </div>
+
+
+            <!-- ORDER TABLE -->
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Foods</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminOrdersTable">
+
+                        <tr>
+                            <td colspan="8">Loading orders...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="adminOrderMessage"></p>
+
+        </section>
+
+
+        <!-- =================================
+             3. FOOD MENU MANAGEMENT
+        ================================== -->
+
+        <section class="admin-orders-section" id="menuManagement">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Food Menu Management</h2>
+                    <p>Add, edit and delete restaurant food items.</p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD FOOD FORM -->
+
+            <form id="addFoodForm" class="food-management-form">
+
+                <div class="form-group">
+
+                    <label for="foodName">Food Name</label>
+
+                    <input
+                        type="text"
+                        id="foodName"
+                        placeholder="Enter food name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="foodPrice">Food Price (ETB)</label>
+
+                    <input
+                        type="number"
+                        id="foodPrice"
+                        placeholder="Enter price"
+                        min="1"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="foodCategory">Category</label>
+
+                    <select id="foodCategory" required>
+
+                        <option value="">Select category</option>
+                        <option value="ethiopian">Ethiopian</option>
+                        <option value="international">International</option>
+                        <option value="drinks">Drinks</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="foodImage">Image Path</label>
+
+                    <input
+                        type="text"
+                        id="foodImage"
+                        placeholder="images/food.jpg"
+                        required>
+
+                </div>
+
+
+                <button type="submit" class="refresh-orders">
+
+                    <i class="fas fa-plus"></i>
+                    Add Food Item
+
+                </button>
+
+            </form>
+
+
+            <p id="foodMessage"></p>
+
+
+            <!-- FOOD TABLE -->
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Image</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminFoodTable">
+
+                        <tr>
+                            <td colspan="5">Loading food items...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             4. CUSTOMER FEEDBACK
+        ================================== -->
+
+        <section class="admin-orders-section"
+            id="feedbackManagement">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Customer Feedback</h2>
+                    <p>View and manage customer reviews.</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminFeedbackTable">
+
+                        <tr>
+                            <td colspan="5">Loading feedback...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="adminFeedbackMessage"></p>
+
+        </section>
+
+
+        <!-- =================================
+             5. CUSTOMER MESSAGES
+        ================================== -->
+
+        <section class="admin-orders-section"
+            id="contactManagement">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Customer Messages</h2>
+                    <p>View messages sent by customers.</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminContactTable">
+
+                        <tr>
+                            <td colspan="6">Loading messages...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="adminContactMessage"></p>
+
+        </section>
+
+
+        <!-- =================================
+             6. SALES REPORT
+        ================================== -->
+
+        <section class="admin-orders-section" id="salesReport">
+
+            <div class="admin-section-heading">
+
+                <div>
+                    <h2>Sales Report</h2>
+                    <p>Restaurant sales performance and statistics.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshSalesReport"
+                    class="refresh-orders">
+
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Report
+
+                </button>
+
+            </div>
+
+
+            <!-- SALES STATISTICS -->
+
+            <div class="sales-report-cards">
+
+                <div class="sales-report-card">
+                    <h3>Total Revenue</h3>
+                    <h2 id="reportRevenue">0 ETB</h2>
+                </div>
+
+                <div class="sales-report-card">
+                    <h3>Total Orders</h3>
+                    <h2 id="reportOrders">0</h2>
+                </div>
+
+                <div class="sales-report-card">
+                    <h3>Average Order</h3>
+                    <h2 id="reportAverage">0 ETB</h2>
+                </div>
+
+            </div>
+
+
+            <!-- SALES CHART -->
+
+            <div class="sales-chart-container">
+
+                <h3>Sales During the Last 7 Days</h3>
+
+                <div id="salesChart" class="sales-chart">
+                    <!-- JavaScript creates chart bars here -->
+                </div>
+
+            </div>
+
+            <p id="salesReportMessage"></p>
+
+        </section>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="admin-footer">
+
+            <p>
+                &copy; 2026 Foodie Restaurant.
+                All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

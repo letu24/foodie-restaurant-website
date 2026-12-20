@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Menu | Foodie Restaurant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <h2>
+                <i class="fas fa-utensils"></i>
+                Foodie<span>Restaurant</span>
+            </h2>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="cart.html">
+                <i class="fas fa-shopping-cart"></i>
+                Cart (<span id="cartCount">0</span>)
+            </a>
+            <a href="order-history.html">Order History</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MENU BANNER -->
+    <section class="page-banner">
+        <h1>Our Delicious Menu</h1>
+
+        <p>
+            Discover delicious Ethiopian and International foods
+            prepared with love.
+        </p>
+    </section>
+
+
+    <!-- MAIN MENU -->
+    <main>
+
+        <section class="menu-section">
+
+            <div class="section-heading">
+
+                <p class="section-label">FRESH AND DELICIOUS</p>
+
+                <h2>Explore Our Food Collection</h2>
+
+                <p>
+                    Choose your favorite food and enjoy a wonderful meal.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH FOOD -->
+            <div class="menu-search">
+
+                <input type="text"
+                    id="foodSearch"
+                    placeholder="Search your favorite food...">
+
+                <button type="button" id="searchButton">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+
+            </div>
+
+
+            <!-- FOOD CATEGORIES -->
+            <div class="menu-categories">
+
+                <button class="category-btn active"
+                    data-category="all">
+                    All Foods
+                </button>
+
+                <button class="category-btn"
+                    data-category="ethiopian">
+                    Ethiopian Food
+                </button>
+
+                <button class="category-btn"
+                    data-category="international">
+                    International Food
+                </button>
+
+                <button class="category-btn"
+                    data-category="drinks">
+                    Drinks
+                </button>
+
+            </div>
+
+
+            <!-- FOOD ITEMS -->
+            <div class="food-container" id="foodContainer">
+
+
+                <!-- 1. AYINET -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/ayinet.jpg" alt="Ayinet">
+
+                    <div class="food-info">
+
+                        <h3>Ayinet</h3>
+
+                        <p>
+                            A traditional Ethiopian mixed platter
+                            served with different delicious dishes.
+                        </p>
+
+                        <h4>450 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="1"
+                            data-name="Ayinet"
+                            data-price="450"
+                            data-image="images/ayinet.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 2. CHEESE BURGER -->
+                <div class="food-card" data-category="international">
+
+                    <img src="images/Cheese Burger.jpg"
+                        alt="Cheese Burger">
+
+                    <div class="food-info">
+
+                        <h3>Cheese Burger</h3>
+
+                        <p>
+                            A tasty burger filled with cheese,
+                            fresh vegetables, and delicious sauce.
+                        </p>
+
+                        <h4>300 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="2"
+                            data-name="Cheese Burger"
+                            data-price="300"
+                            data-image="images/Cheese Burger.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 3. CHICKEN PIZZA -->
+                <div class="food-card" data-category="international">
+
+                    <img src="images/Chicken Pizza.png"
+                        alt="Chicken Pizza">
+
+                    <div class="food-info">
+
+                        <h3>Chicken Pizza</h3>
+
+                        <p>
+                            Delicious pizza topped with chicken,
+                            cheese, tomato sauce, and vegetables.
+                        </p>
+
+                        <h4>500 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="3"
+                            data-name="Chicken Pizza"
+                            data-price="500"
+                            data-image="images/Chicken Pizza.png">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 4. CHOCOLATE CAKE -->
+                <div class="food-card" data-category="drinks">
+
+                    <img src="images/Chocolate Cake.jpg"
+                        alt="Chocolate Cake">
+
+                    <div class="food-info">
+
+                        <h3>Chocolate Cake</h3>
+
+                        <p>
+                            A delicious chocolate dessert
+                            with a rich and sweet flavor.
+                        </p>
+
+                        <h4>150 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="4"
+                            data-name="Chocolate Cake"
+                            data-price="150"
+                            data-image="images/Chocolate Cake.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 5. DORO WOT -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/doro wot.jpg"
+                        alt="Doro Wot">
+
+                    <div class="food-info">
+
+                        <h3>Doro Wot</h3>
+
+                        <p>
+                            Traditional Ethiopian spicy chicken stew
+                            prepared with berbere and onions.
+                        </p>
+
+                        <h4>400 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="5"
+                            data-name="Doro Wot"
+                            data-price="400"
+                            data-image="images/doro wot.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 6. DULET -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/dulet.png"
+                        alt="Dulet">
+
+                    <div class="food-info">
+
+                        <h3>Dulet</h3>
+
+                        <p>
+                            Traditional Ethiopian chopped meat dish
+                            mixed with spices and butter.
+                        </p>
+
+                        <h4>350 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="6"
+                            data-name="Dulet"
+                            data-price="350"
+                            data-image="images/dulet.png">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 7. FIRFIR -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/firifir.jpg"
+                        alt="Firfir">
+
+                    <div class="food-info">
+
+                        <h3>Firfir</h3>
+
+                        <p>
+                            Ethiopian injera pieces mixed with
+                            delicious spicy sauce.
+                        </p>
+
+                        <h4>250 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="7"
+                            data-name="Firfir"
+                            data-price="250"
+                            data-image="images/firifir.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 8. KITFO -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/kitfo.jpg"
+                        alt="Kitfo">
+
+                    <div class="food-info">
+
+                        <h3>Kitfo</h3>
+
+                        <p>
+                            Traditional Ethiopian minced beef
+                            seasoned with mitmita and spiced butter.
+                        </p>
+
+                        <h4>350 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="8"
+                            data-name="Kitfo"
+                            data-price="350"
+                            data-image="images/kitfo.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 9. MANGO JUICE -->
+                <div class="food-card" data-category="drinks">
+
+                    <img src="images/Mango Juice.jpg"
+                        alt="Mango Juice">
+
+                    <div class="food-info">
+
+                        <h3>Mango Juice</h3>
+
+                        <p>
+                            Fresh mango fruit juice with
+                            a naturally sweet tropical flavor.
+                        </p>
+
+                        <h4>100 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="9"
+                            data-name="Mango Juice"
+                            data-price="100"
+                            data-image="images/Mango Juice.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 10. ORANGE JUICE -->
+                <div class="food-card" data-category="drinks">
+
+                    <img src="images/Orange Juice.jpg"
+                        alt="Orange Juice">
+
+                    <div class="food-info">
+
+                        <h3>Orange Juice</h3>
+
+                        <p>
+                            Fresh orange juice with
+                            a refreshing citrus taste.
+                        </p>
+
+                        <h4>100 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="10"
+                            data-name="Orange Juice"
+                            data-price="100"
+                            data-image="images/Orange Juice.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 11. PASTA -->
+                <div class="food-card" data-category="international">
+
+                    <img src="images/pasta.png"
+                        alt="Pasta">
+
+                    <div class="food-info">
+
+                        <h3>Pasta</h3>
+
+                        <p>
+                            Delicious pasta prepared with
+                            fresh ingredients and tasty sauce.
+                        </p>
+
+                        <h4>250 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="11"
+                            data-name="Pasta"
+                            data-price="250"
+                            data-image="images/pasta.png">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 12. SOFT DRINK -->
+                <div class="food-card" data-category="drinks">
+
+                    <img src="images/Soft Drink.png"
+                        alt="Soft Drink">
+
+                    <div class="food-info">
+
+                        <h3>Soft Drink</h3>
+
+                        <p>
+                            A refreshing chilled soft drink
+                            served cold.
+                        </p>
+
+                        <h4>60 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="12"
+                            data-name="Soft Drink"
+                            data-price="60"
+                            data-image="images/Soft Drink.png">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 13. SPECIAL FIRFIR -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/Special Firfir.jpg"
+                        alt="Special Firfir">
+
+                    <div class="food-info">
+
+                        <h3>Special Firfir</h3>
+
+                        <p>
+                            Special Ethiopian firfir prepared
+                            with traditional spices and ingredients.
+                        </p>
+
+                        <h4>300 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="13"
+                            data-name="Special Firfir"
+                            data-price="300"
+                            data-image="images/Special Firfir.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 14. TIBS -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/tibs.jpg"
+                        alt="Tibs">
+
+                    <div class="food-info">
+
+                        <h3>Tibs</h3>
+
+                        <p>
+                            Ethiopian fried meat prepared
+                            with onions, peppers, and spices.
+                        </p>
+
+                        <h4>400 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="14"
+                            data-name="Tibs"
+                            data-price="400"
+                            data-image="images/tibs.jpg">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <!-- 15. CHECHEBSA -->
+                <div class="food-card" data-category="ethiopian">
+
+                    <img src="images/chechebsa.png"
+                        alt="Chechebsa">
+
+                    <div class="food-info">
+
+                        <h3>Chechebsa</h3>
+
+                        <p>
+                            Traditional Ethiopian breakfast made
+                            from flatbread mixed with spiced butter
+                            and berbere.
+                        </p>
+
+                        <h4>180 ETB</h4>
+
+                        <button class="food-btn add-to-cart"
+                            data-id="18"
+                            data-name="Chechebsa"
+                            data-price="180"
+                            data-image="images/chechebsa.png">
+
+                            <i class="fas fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- NO FOOD MESSAGE -->
+            <p id="noFoodMessage"
+                class="no-food-message"
+                hidden>
+
+                Sorry! No food found.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+
+
+
+    <!-- SHARED JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
