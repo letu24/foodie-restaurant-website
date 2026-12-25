@@ -1858,3 +1858,150 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
+/* =====================================
+   ABOUT PAGE ANIMATIONS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Select About page elements
+    const aboutCards = document.querySelectorAll(
+        ".about-info-card, .about-why-card, .about-team-card"
+    );
+
+    // Initially hide cards
+    aboutCards.forEach(function (card) {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(30px)";
+        card.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+    });
+
+    // Show cards when they enter the screen
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    // Observe every card
+    aboutCards.forEach(function (card) {
+        observer.observe(card);
+    });
+
+
+    // Smooth scrolling for page links
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (targetId.length > 1) {
+
+                const target = document.querySelector(targetId);
+
+                if (target) {
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                }
+
+            }
+
+        });
+
+    });
+
+});
+
+/* ==========================================
+   FOODIE RESTAURANT
+   DARK MODE / LIGHT MODE
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Check whether the theme button exists
+    if (!themeToggle) {
+        return;
+    }
+
+    // Load previously saved theme
+    const savedTheme = localStorage.getItem("foodieTheme");
+
+    // Apply saved theme
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+    // Update button appearance
+    function updateThemeButton() {
+
+        const isDarkMode =
+            document.body.classList.contains("dark-mode");
+
+        if (isDarkMode) {
+
+            themeToggle.innerHTML =
+                '<i class="fas fa-sun"></i> Light Mode';
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to light mode"
+            );
+
+        } else {
+
+            themeToggle.innerHTML =
+                '<i class="fas fa-moon"></i> Dark Mode';
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to dark mode"
+            );
+        }
+    }
+
+    // Set correct button when page loads
+    updateThemeButton();
+
+    // Toggle theme when button is clicked
+    themeToggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        const isDarkMode =
+            document.body.classList.contains("dark-mode");
+
+        // Save selected theme
+        if (isDarkMode) {
+            localStorage.setItem("foodieTheme", "dark");
+        } else {
+            localStorage.setItem("foodieTheme", "light");
+        }
+
+        // Update button text and icon
+        updateThemeButton();
+
+    });
+
+});

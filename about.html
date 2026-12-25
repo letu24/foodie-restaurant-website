@@ -30,15 +30,23 @@
             <a href="index.html">Home</a>
             <a href="about.html" class="active">About</a>
             <a href="menu.html">Menu</a>
+            <a href="events.html">Events</a>
             <a href="cart.html">
                 <i class="fas fa-shopping-cart"></i> Cart
             </a>
-              <a href="order.html">order</a>
-            <a href="order history.html">Order History</a>
+            <a href="order.html">Order</a>
+            <a href="order-history.html">Order History</a>
             <a href="feedback.html">Feedback</a>
-            <a href="admin.html">admin</a>
             <a href="contact.html">Contact</a>
+            <a href="admin.html">Admin</a>
         </nav>
+
+<button id="themeToggle" class="theme-toggle" type="button"
+        aria-label="Switch to dark mode">
+    <i class="fas fa-moon"></i>
+    <span>Dark Mode</span>
+</button>
+
 
         <button class="menu-toggle" id="menuToggle"
             aria-label="Toggle navigation" aria-expanded="false">
@@ -49,31 +57,49 @@
 
 
     <!-- ABOUT HERO -->
-    <section class="page-banner">
-        <h1>About Our Restaurant</h1>
-        <p>Learn more about Foodie Restaurant</p>
+    <section class="about-hero">
+
+        <div class="about-hero-content">
+
+            <span>WELCOME TO FOODIE RESTAURANT</span>
+
+            <h1>Our Story, Our Passion</h1>
+
+            <p>
+                Discover the taste of delicious Ethiopian and
+                international food prepared with love and care.
+            </p>
+
+            <a href="menu.html" class="about-hero-btn">
+                Explore Our Menu
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
     </section>
 
 
-    <!-- ABOUT CONTENT -->
     <main>
 
-        <section class="about">
+        <!-- OUR STORY -->
+        <section class="about-story">
 
-            <div class="about-image">
+            <div class="about-story-image">
                 <img src="images/banner.png"
-                    alt="Food served at Foodie Restaurant">
+                    alt="Delicious food at Foodie Restaurant">
             </div>
 
-            <div class="about-content">
+            <div class="about-story-content">
 
-                <p class="section-label">OUR STORY</p>
+                <span class="about-label">OUR STORY</span>
 
                 <h2>Welcome to Foodie Restaurant</h2>
 
                 <p>
-                    Foodie Restaurant is a place where delicious food,
-                    quality service, and customer satisfaction come together.
+                    Foodie Restaurant is a welcoming place where
+                    delicious food, quality service, and customer
+                    satisfaction come together.
                 </p>
 
                 <p>
@@ -83,12 +109,13 @@
                 </p>
 
                 <p>
-                    Our mission is to provide tasty meals, friendly service,
-                    and a comfortable dining experience for every customer.
+                    Our goal is to create a comfortable dining
+                    environment where families, friends, and visitors
+                    can enjoy delicious meals and memorable moments.
                 </p>
 
-                <a href="menu.html" class="hero-btn">
-                    Explore Our Menu
+                <a href="menu.html" class="about-main-btn">
+                    Discover Our Food
                     <i class="fas fa-arrow-right"></i>
                 </a>
 
@@ -97,40 +124,59 @@
         </section>
 
 
-        <!-- MISSION AND VISION -->
-        <section class="services">
+        <!-- MISSION VISION VALUES -->
+        <section class="about-mission">
 
-            <div class="section-heading">
-                <p class="section-label">WHAT WE BELIEVE</p>
-                <h2>Our Mission and Vision</h2>
+            <div class="about-section-heading">
+                <span class="about-label">WHAT WE BELIEVE</span>
+                <h2>Our Mission, Vision and Values</h2>
+                <p>
+                    The principles that guide our restaurant every day.
+                </p>
             </div>
 
-            <div class="service-container">
+            <div class="about-info-container">
 
-                <div class="service-card">
-                    <i class="fas fa-bullseye"></i>
+                <div class="about-info-card">
+                    <div class="about-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
                     <h3>Our Mission</h3>
+
                     <p>
                         To serve delicious, fresh, and quality food
-                        while providing excellent customer service.
+                        while providing excellent customer service
+                        to every customer.
                     </p>
                 </div>
 
-                <div class="service-card">
-                    <i class="fas fa-eye"></i>
+
+                <div class="about-info-card">
+                    <div class="about-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+
                     <h3>Our Vision</h3>
+
                     <p>
-                        To become a trusted restaurant known for
-                        excellent food and customer satisfaction.
+                        To become a trusted restaurant recognized
+                        for delicious food, excellent service,
+                        and customer satisfaction.
                     </p>
                 </div>
 
-                <div class="service-card">
-                    <i class="fas fa-heart"></i>
+
+                <div class="about-info-card">
+                    <div class="about-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+
                     <h3>Our Values</h3>
+
                     <p>
-                        Quality, cleanliness, honesty, teamwork,
-                        and respect for every customer.
+                        We believe in quality, cleanliness, honesty,
+                        teamwork, respect, and friendly customer service.
                     </p>
                 </div>
 
@@ -138,11 +184,127 @@
 
         </section>
 
+
+        <!-- WHY CHOOSE US -->
+        <section class="about-why">
+
+            <div class="about-section-heading">
+                <span class="about-label">WHY CHOOSE US?</span>
+                <h2>What Makes Us Special?</h2>
+                <p>
+                    We work hard to give every customer a wonderful
+                    restaurant experience.
+                </p>
+            </div>
+
+            <div class="about-why-container">
+
+                <div class="about-why-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Delicious Food</h3>
+                    <p>
+                        Enjoy tasty Ethiopian and international
+                        dishes prepared with care.
+                    </p>
+                </div>
+
+                <div class="about-why-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <p>
+                        We focus on using fresh ingredients
+                        to prepare enjoyable meals.
+                    </p>
+                </div>
+
+                <div class="about-why-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Friendly Service</h3>
+                    <p>
+                        Our goal is to welcome every customer
+                        with respect and friendly service.
+                    </p>
+                </div>
+
+                <div class="about-why-card">
+                    <i class="fas fa-house"></i>
+                    <h3>Comfortable Place</h3>
+                    <p>
+                        We aim to provide a pleasant environment
+                        for families and friends.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR TEAM -->
+        <section class="about-team">
+
+            <div class="about-section-heading">
+                <span class="about-label">OUR PEOPLE</span>
+                <h2>Meet Our Restaurant Team</h2>
+                <p>
+                    Our team works together to provide quality food
+                    and a welcoming experience.
+                </p>
+            </div>
+
+            <div class="about-team-container">
+
+                <div class="about-team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Restaurant Manager</h3>
+                    <p>Managing restaurant operations and customer service.</p>
+                </div>
+
+                <div class="about-team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-kitchen-set"></i>
+                    </div>
+                    <h3>Professional Chef</h3>
+                    <p>Preparing delicious meals with care and creativity.</p>
+                </div>
+
+                <div class="about-team-card">
+                    <div class="team-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Service Team</h3>
+                    <p>Welcoming customers and serving their orders.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="about-cta">
+
+            <h2>Come and Enjoy Delicious Food!</h2>
+
+            <p>
+                Visit Foodie Restaurant and experience the taste
+                of Ethiopian and international dishes.
+            </p>
+
+            <a href="menu.html">
+                View Our Menu
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </section>
+
     </main>
 
 
+    
 
-    <!-- SAME JAVASCRIPT FILE -->
     <script src="script.js"></script>
 
 </body>

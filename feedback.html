@@ -5,18 +5,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Customer Feedback | Foodie Restaurant</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-     <header class="header">
+    <!-- HEADER -->
+    <header class="header">
+
         <div class="logo">
-            <h2>Foodie Restaurant</h2>
+            <h2><i class="fas fa-utensils"></i> Foodie Restaurant</h2>
         </div>
 
-        <button id="menuToggle" class="menu-toggle" type="button">
+        <button id="menuToggle" class="menu-toggle" type="button"
+            aria-label="Open navigation menu">
             <i class="fas fa-bars"></i>
         </button>
 
@@ -24,65 +33,147 @@
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="menu.html">Menu</a>
+            <a href="events.html">Events</a>
             <a href="cart.html">Cart</a>
+            <a href="order.html">Order</a>
+            <a href="order-history.html">Order History</a>
+            <a href="feedback.html" class="active">Feedback</a>
             <a href="contact.html">Contact</a>
             <a href="admin.html">Admin</a>
-            <a href="order.html">order</a>
-            <a href="order-history.html">order history</a>
         </nav>
+
+<button id="themeToggle" class="theme-toggle" type="button"
+        aria-label="Switch to dark mode">
+    <i class="fas fa-moon"></i>
+    <span>Dark Mode</span>
+</button>
+
     </header>
-
-
-    <section class="page-banner">
-        <h1>Customer Feedback</h1>
-        <p>We value your opinion!</p>
-    </section>
-
+    <!-- FEEDBACK SECTION -->
     <section class="feedback-section">
+        
 
-        <div class="feedback-container">
-
+        <div class="feedback-heading">
+            <span>YOUR VOICE, OUR IMPROVEMENT</span>
             <h2>Share Your Experience</h2>
+            <p>
+                Tell us what you enjoyed and how we can serve you better.
+            </p>
+        </div>
 
-            <form id="feedbackForm">
+        <div class="feedback-main-container">
 
-                <div class="form-group">
-                    <label for="feedbackName">Your Name</label>
-                    <input type="text" id="feedbackName"
-                           placeholder="Enter your name" required>
+            <!-- LEFT INFORMATION -->
+            <div class="feedback-info">
+
+                <div class="feedback-info-icon">
+                    <i class="fas fa-heart"></i>
                 </div>
 
-                <div class="form-group">
-                    <label for="feedbackRating">Your Rating</label>
-                    <select id="feedbackRating" required>
-                        <option value="">Select rating</option>
-                        <option value="5">★★★★★ - Excellent</option>
-                        <option value="4">★★★★ - Very Good</option>
-                        <option value="3">★★★ - Good</option>
-                        <option value="2">★★ - Fair</option>
-                        <option value="1">★ - Poor</option>
-                    </select>
+                <h2>Thank You for Choosing Us!</h2>
+
+                <p>
+                    At Foodie Restaurant, customer satisfaction is important
+                    to us. Every suggestion and comment helps us provide
+                    better food and excellent service.
+                </p>
+
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Improve Our Food</h4>
+                        <p>Help us maintain delicious and quality meals.</p>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="feedbackComment">Your Comment</label>
-                    <textarea id="feedbackComment"
-                              rows="5"
-                              placeholder="Write your feedback..."
-                              required></textarea>
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Better Customer Service</h4>
+                        <p>Help us make every visit enjoyable.</p>
+                    </div>
                 </div>
 
-                <button type="submit" class="place-order-btn">
-                    Submit Feedback
-                </button>
+                <div class="feedback-benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Value Your Opinion</h4>
+                        <p>Your suggestions help us grow.</p>
+                    </div>
+                </div>
 
-            </form>
+            </div>
 
-            <p id="feedbackMessage"></p>
+            <!-- FEEDBACK FORM -->
+            <div class="feedback-form-container">
+
+                <div class="feedback-form-heading">
+                    <h2>Customer Feedback Form</h2>
+                    <p>Please complete the form below.</p>
+                </div>
+
+                <form id="feedbackForm">
+
+                    <div class="form-group">
+                        <label for="feedbackName">
+                            <i class="fas fa-user"></i> Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="feedbackName"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackRating">
+                            <i class="fas fa-star"></i> Your Rating
+                        </label>
+
+                        <select id="feedbackRating" required>
+                            <option value="">Select your rating</option>
+                            <option value="5">★★★★★ - Excellent</option>
+                            <option value="4">★★★★ - Very Good</option>
+                            <option value="3">★★★ - Good</option>
+                            <option value="2">★★ - Fair</option>
+                            <option value="1">★ - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackComment">
+                            <i class="fas fa-comment-dots"></i> Your Comment
+                        </label>
+
+                        <textarea
+                            id="feedbackComment"
+                            rows="6"
+                            placeholder="Tell us about your experience..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="feedback-submit-btn">
+                        Submit Feedback
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+                <p id="feedbackMessage" class="feedback-message"></p>
+
+                <div class="feedback-privacy">
+                    <i class="fas fa-lock"></i>
+                    Thank you for helping us improve.
+                </div>
+
+            </div>
 
         </div>
 
     </section>
+
+    
 
     <script src="script.js"></script>
 
